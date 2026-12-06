@@ -3704,6 +3704,11 @@ dhd_conf_suspend_resume_sta(dhd_pub_t *dhd, int ifidx, int suspend)
 
 	if (suspend) {
 		dhd_conf_check_connection(dhd, ifidx, suspend);
+#ifdef DISABLE_WOWLAN
+		/* the host wake line still wakes the SoC firmware, so leave the AP */
+		if (memcmp(&ether_null, &conf->bssid_insuspend, ETHER_ADDR_LEN))
+			dhd_wl_ioctl_cmd(dhd, WLC_DISASSOC, NULL, 0, TRUE, ifidx);
+#endif
 		dhd_conf_set_intiovar(dhd, ifidx, WLC_SET_VAR, "roam_off",
 			conf->roam_off_suspend, 0, FALSE);
 		dhd_conf_set_intiovar(dhd, ifidx, WLC_SET_VAR, "bcn_li_dtim",
