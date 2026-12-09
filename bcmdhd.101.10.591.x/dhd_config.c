@@ -101,6 +101,8 @@ const chip_name_map_t chip_name_map[] = {
 	/* ChipID			Chiprev	ChipName		ModuleName  */
 #ifdef BCMSDIO
 	{BCM4330_CHIP_ID,	4,	"bcm40183b2",		""},
+	{BCM4335_CHIP_ID,	1,	"bcm4335b0_ag",		""},
+	{BCM4335_CHIP_ID,	2,	"bcm4339a0_ag",		""},
 	{BCM4339_CHIP_ID,	1,	"bcm4339a0_ag",		"ap6335"},
 	{BCM43430_CHIP_ID,	0,	"bcm43438a0",		"ap6212"},
 	{BCM43430_CHIP_ID,	1,	"bcm43438a1",		"ap6212a"},
